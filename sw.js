@@ -1,0 +1,65 @@
+/*
+ * Service worker — permite usar la app sin internet.
+ * Estrategia: red primero (siempre la última versión) y, sin conexión,
+ * la copia guardada. Cambie VERSION al publicar cambios.
+ */
+const VERSION = "precios-v10";
+const FILES = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable.png",
+  "./apple-touch-icon.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(VERSION).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+
+  if (url.origin === location.origin) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(VERSION).then((cache) => cache.put(event.request, copy));
+          return response;
+        })
+        .catch(() =>
+          caches
+            .match(event.request, { ignoreSearch: true })
+            .then((hit) => hit || caches.match("./index.html"))
+        )
+    );
+  } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+    event.respondWith(
+      caches.match(event.request).then(
+        (hit) =>
+          hit ||
+          fetch(event.request).then((response) => {
+            const copy = response.clone();
+            caches.open(VERSION).then((cache) => cache.put(event.request, copy));
+            return response;
+          })
+      )
+    );
+  }
+});

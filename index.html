@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Futurix Labs" />
+    <meta name="copyright" content="© 2026 Futurix Labs" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calculadora de Precios</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0f7a4f" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Precios" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="topin">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="3" width="34" height="34" rx="9" fill="#ffd60a" />
+          <circle cx="30" cy="10" r="2.6" fill="#16181d" />
+          <text
+            x="18.5"
+            y="29"
+            text-anchor="middle"
+            font-family="Archivo Black,Impact,sans-serif"
+            font-size="21"
+            fill="#16181d"
+          >
+            $
+          </text>
+        </svg>
+        <div class="brand">
+          <h1>Calculadora de precios</h1>
+          <p>Costo de factura → precio de venta</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="main">
+        <div class="card">
+          <div class="sec">
+            <div class="st"><b>1</b>Producto</div>
+            <div class="f">
+              <label for="nom">Nombre</label
+              ><input
+                class="in"
+                id="nom"
+                type="text"
+                list="dl"
+                placeholder="Desman ropa color 1800ml"
+                autocomplete="off"
+              /><datalist id="dl"></datalist>
+              <div class="prev" id="prev" hidden></div>
+            </div>
+          </div>
+          <div class="sec">
+            <div class="st">
+              <b>2</b>Datos de la factura <small>del renglón del producto</small>
+            </div>
+            <div class="row">
+              <div class="f">
+                <label for="tot">Valor total</label>
+                <div class="fld">
+                  <span class="pre">$</span
+                  ><input
+                    class="in"
+                    id="tot"
+                    inputmode="decimal"
+                    placeholder="299236,67"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="hint">Vr. Total, con IVA y descuento</div>
+              </div>
+              <div class="f">
+                <label for="und">Unidades</label>
+                <div class="fld">
+                  <input
+                    class="in hs"
+                    id="und"
+                    type="text"
+                    placeholder="48"
+                    autocomplete="off"
+                  /><span class="suf">und</span>
+                </div>
+                <div class="hint" id="uh">Cajas: escriba 4x12</div>
+              </div>
+            </div>
+          </div>
+          <div class="sec">
+            <div class="st"><b>3</b>Ganancia</div>
+            <div class="f"><div class="chips" id="pcts"></div></div>
+            <div class="f">
+              <span class="lb">Redondeo</span>
+              <div id="rnds"></div>
+            </div>
+          </div>
+          <div class="sec">
+            <details class="opt" id="optd">
+              <summary>Opcionales: precio en góndola y paquete</summary>
+              <div class="row">
+                <div class="f">
+                  <label for="gon">Precio actual góndola</label>
+                  <div class="fld">
+                    <span class="pre">$</span
+                    ><input
+                      class="in"
+                      id="gon"
+                      inputmode="decimal"
+                      placeholder="Opcional"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="hint" id="gh"></div>
+                </div>
+                <div class="f">
+                  <label for="paq">Und por paquete</label
+                  ><input
+                    class="in"
+                    id="paq"
+                    inputmode="numeric"
+                    placeholder="Opcional"
+                    autocomplete="off"
+                  />
+                  <div class="hint" id="ph"></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="tag empty" id="tag" aria-live="polite">
+            <div class="tk">PRECIO DE VENTA</div>
+            <div class="tl" id="tl">Precio de venta</div>
+            <div class="big" id="pv">$0</div>
+            <div class="grid">
+              <div>
+                <div class="k">Costo por unidad</div>
+                <div class="v" id="cu">—</div>
+              </div>
+              <div>
+                <div class="k">Precio exacto</div>
+                <div class="v" id="px">—</div>
+              </div>
+              <div>
+                <div class="k">Gana por unidad</div>
+                <div class="v" id="gu">—</div>
+              </div>
+              <div>
+                <div class="k">Ganancia real</div>
+                <div class="v" id="gr">—</div>
+              </div>
+              <div id="pkc" hidden>
+                <div class="k" id="pkn">Paquete</div>
+                <div class="v" id="pk">—</div>
+              </div>
+            </div>
+            <div class="al" id="al"></div>
+            <button class="yes" id="yes">Sí, revisé y los números están bien</button>
+          </div>
+          <div class="info" id="gin"></div>
+          <div class="info" id="info"></div>
+          <details class="chk" id="chk" hidden>
+            <summary id="chs">Ver la operación</summary>
+            <div class="bd">
+              <div id="ops"></div>
+              <div class="okm" id="okm"></div>
+            </div>
+          </details>
+          <div class="btns">
+            <button class="btn" id="save" disabled>Guardar en la lista</button>
+            <button class="btn alt" id="clr">Limpiar</button>
+          </div>
+          <div class="kb">Enter pasa al siguiente campo · en Unidades, guarda</div>
+        </div>
+      </div>
+
+      <!-- Cambio de precio: compara el costo anterior con el nuevo -->
+      <section class="card cmp" aria-labelledby="cmpt">
+        <div class="st" id="cmpt">
+          <b>⇅</b>Cambio de precio <small>cuando el proveedor sube o baja un producto</small>
+        </div>
+        <div class="row">
+          <div class="f">
+            <label for="ca">Costo antes (c/u)</label>
+            <div class="fld">
+              <span class="pre">$</span
+              ><input
+                class="in"
+                id="ca"
+                inputmode="decimal"
+                placeholder="2300"
+                autocomplete="off"
+              />
+            </div>
+            <div class="hint" id="cah"></div>
+          </div>
+          <div class="f">
+            <label for="cn">Costo ahora (c/u)</label>
+            <div class="fld">
+              <span class="pre">$</span
+              ><input
+                class="in"
+                id="cn"
+                inputmode="decimal"
+                placeholder="2500"
+                autocomplete="off"
+              />
+            </div>
+            <div class="hint" id="cnh"></div>
+          </div>
+        </div>
+        <div class="f">
+          <label for="pa">Precio de venta actual <small class="opt-l">opcional</small></label>
+          <div class="fld">
+            <span class="pre">$</span
+            ><input class="in" id="pa" inputmode="decimal" placeholder="5600" autocomplete="off" />
+          </div>
+          <div class="hint" id="pah">
+            Para seguir ganando lo mismo que ya gana con ese producto.
+          </div>
+        </div>
+        <div class="f">
+          <span class="lb">Ganancia</span>
+          <div class="chips" id="cpcts"></div>
+        </div>
+        <div class="hint">El redondeo es el mismo que escogió arriba.</div>
+        <div class="cres" id="cres" hidden>
+          <div class="cv" id="cv"></div>
+          <div class="cv keep" id="ck" hidden></div>
+          <div class="cg">
+            <div class="cb" id="cb1">
+              <div class="k">Costo</div>
+              <div class="v" id="cc"></div>
+              <div class="d" id="ccd"></div>
+            </div>
+            <div class="cb" id="cb2">
+              <div class="k">Precio de venta antes</div>
+              <div class="v" id="cpa"></div>
+              <div class="d" id="cpad"></div>
+            </div>
+            <div class="cb hi">
+              <div class="k">Precio de venta ahora</div>
+              <div class="v" id="cpn"></div>
+              <div class="d" id="cpnd"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="lh">
+        <h2>Precios guardados</h2>
+        <span class="cnt" id="cnt"></span>
+      </div>
+      <div class="lt">
+        <input
+          class="in"
+          id="q"
+          type="search"
+          placeholder="Buscar producto…"
+          aria-label="Buscar producto"
+          autocomplete="off"
+        />
+        <button class="btn alt" id="copy">Copiar lista (WhatsApp)</button>
+        <button class="btn alt" id="wipe">Borrar lista</button>
+      </div>
+      <ul class="list" id="list"></ul>
+      <div class="msg" id="msg"></div>
+      <details class="bk">
+        <summary>Pasar a otro celular (respaldo)</summary>
+        <p>
+          <b>En este aparato:</b> toque "Copiar respaldo" y mande el texto por WhatsApp.
+          <b>En el otro:</b> péguelo en el cuadro y toque "Cargar respaldo". Se juntan los datos, no
+          se borra nada.
+        </p>
+        <div class="btns">
+          <button class="btn alt" id="bkc">Copiar respaldo</button
+          ><button class="btn alt" id="bkl">Cargar respaldo</button>
+        </div>
+        <textarea
+          id="bk"
+          placeholder="Aquí aparece o se pega el respaldo"
+          aria-label="Texto de respaldo"
+        ></textarea>
+      </details>
+
+      <section class="how">
+        <div class="card">
+          <h2>¿Cómo se calcula?</h2>
+          <div class="fx">Precio = Costo por unidad ÷ (1 − ganancia)</div>
+          <ol>
+            <li>
+              <b>Costo por unidad:</b> valor total del renglón ÷ total de unidades. Ese total ya
+              trae descuento e IVA.
+            </li>
+            <li>
+              <b>Precio de venta:</b> el costo se divide entre el número de la tabla. Ej. 16 % → ÷
+              0,84.
+            </li>
+            <li>
+              <b>Redondeo:</b> se sube al siguiente múltiplo de $50 o $100, para dar cambio fácil y
+              nunca ganar menos. "Sin redondear" deja el precio exacto.
+            </li>
+            <li>
+              <b>Decimales:</b> todo va con dos decimales, igual que en pantalla, para que la cuenta
+              a mano dé exacta.
+            </li>
+            <li>
+              <b>Comprobación:</b> (precio − costo) ÷ precio × 100 debe dar el porcentaje escogido,
+              o un poquito más si se redondeó.
+            </li>
+          </ol>
+          <h3>¿Por qué se divide y no se multiplica?</h3>
+          <p>
+            La ganancia se mide sobre el precio de venta. Multiplicando por 1,16 solo se gana 13,8
+            %. Dividiendo entre 0,84 se gana el 16 % exacto de lo que paga el cliente.
+          </p>
+          <h3>Número para dividir</h3>
+          <table class="dv">
+            <tr>
+              <th>Ganancia</th>
+              <th>Dividir entre</th>
+            </tr>
+            <tr>
+              <td>10 % · básicos</td>
+              <td>0,90</td>
+            </tr>
+            <tr>
+              <td>13 %</td>
+              <td>0,87</td>
+            </tr>
+            <tr>
+              <td>15 %</td>
+              <td>0,85</td>
+            </tr>
+            <tr>
+              <td>16 %</td>
+              <td>0,84</td>
+            </tr>
+            <tr>
+              <td>20 % · aseo y hogar</td>
+              <td>0,80</td>
+            </tr>
+            <tr>
+              <td>25 % · mecato y dulces</td>
+              <td>0,75</td>
+            </tr>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Funciones y avisos</h2>
+          <h3>Cómo detecta errores</h3>
+          <ul>
+            <li>
+              <b>Rojo (no deja seguir):</b> letras o símbolos en los números, unidades en cero o con
+              decimales, total en cero.
+            </li>
+            <li>
+              <b>Naranja (pide confirmar):</b> costo por unidad muy bajo o muy alto, demasiadas
+              unidades, o un costo muy distinto al de la última vez.
+            </li>
+            <li>
+              <b>Aviso de precio:</b> si el producto ya se guardó antes, dice si el proveedor lo
+              subió o lo bajó.
+            </li>
+          </ul>
+          <h3>Funciones extra</h3>
+          <ul>
+            <li><b>Cajas:</b> en Unidades puede escribir 4x12 y saca las 48.</li>
+            <li>
+              <b>Llenado automático:</b> si el producto ya se guardó, el precio de góndola se llena
+              con el de la última vez; con 4x12 el paquete se llena con 12.
+            </li>
+            <li>
+              <b>Precio en góndola:</b> dice si con ese precio gana lo que quiere, si hay que
+              subirlo o si está perdiendo plata.
+            </li>
+            <li>
+              <b>Paquete:</b> saca también el precio del paquete completo con la misma ganancia.
+            </li>
+            <li>
+              <b>Cambio de precio:</b> con el costo de antes, el de ahora y el precio de venta
+              actual, saca el precio nuevo manteniendo la ganancia que ya tenía el producto, y avisa
+              si el porcentaje escogido lo dejaría más barato que hoy.
+            </li>
+            <li><b>Respaldo:</b> pasa los precios y el historial de un aparato a otro.</li>
+          </ul>
+          <h3>Sobre el IVA</h3>
+          <p>
+            El negocio no es responsable de IVA (régimen simplificado): el IVA pagado en la factura
+            se suma al costo. Por eso se usa el valor total con IVA.
+          </p>
+        </div>
+      </section>
+      <p class="foot">Calculadora de precios · funciona sin internet<br />© 2026 Futurix Labs · Todos los derechos reservados</p>
+    </div>
+
+    <div class="pat" aria-hidden="true"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
